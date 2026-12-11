@@ -1,0 +1,265 @@
+// EJERCICIO 1 
+/*
+using System;
+class Program1
+{
+    static void main()
+    {
+        string nombreMax = "", nombreMin = "";
+        double max = -1, min = 11, sumaclase = 0; // valores iniciales extremos para comparar bien 
+
+        Console.Write("Cantidad de alumnos: ");
+        int cant = int.Parse(Console.ReadLine());
+
+        for (int i = 0; i < cant; i++)
+        {
+            Console.Write("Nombre del alumno:");
+            string nombre = Console.ReadLine();
+
+            double sumaAlumno = 0;
+            for (int j = 1; j <= 5; j++) // pide 5 notas
+            {
+                Console.Write($"Nota {j}:");
+                sumaAlumno += double.Parse(Console.ReadLine());
+            }
+            double promAlumno = sumaAlumno / 5; // acumula el promedio de cada alumno para sacar el de la clase 
+            sumaclase += promAlumno;
+
+            if (promAlumno > max) { max = promAlumno; nombreMax = nombre; }
+            if (promAlumno < min) { min = promAlumno; nombreMin = nombre; }
+        }
+
+        Console.WriteLine($"Maxima: {nombreMax} ({max})");
+        Console.WriteLine($"Minima: {nombreMin} ({min})");
+        Console.WriteLine($"Promedio general: {sumaclase / cant}");
+    }
+
+}
+*/
+
+//EJERCICIO 2 
+
+/*
+ 
+using System;
+
+class Program2
+{
+    static void Main()
+    {
+        List<int> lista = new List<int>();
+        int parPos = 0, parNegCero = 0, imparPrimo = 0, imparNoPrimo = 0;
+
+        while (true)
+        {
+            Console.Write("Ingrese un numero (o 'salir'): ");
+            string entrada = Console.ReadLine();
+
+            if (entrada.ToLower() == "salir") break; // corta el bucle
+            if (int.TryParse(entrada, out int num)) // valida si es numero entero 
+            {
+                lista.Add(num);
+
+                if (num % 2 == 0)
+                {
+                    if (num > 0) parPos++;
+                    else parNegCero++;
+                }
+                else
+                {
+                    if (EsPrimo(num)) imparPrimo++;
+                    else imparNoPrimo++;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Error: no es un numero valido.");
+            }
+        }
+
+        Console.WriteLine($"Total guardados: {lista.Count}");
+        Console.WriteLine($"Pares positivos: {parPos}");
+        Console.WriteLine($"Impares Primos: {imparPrimo} | impares  no primos: {imparNoPrimo}");
+       }
+
+    static bool EsPrimo(int n)
+    {
+        if (n <= 1) return false;
+        for (int i = 2; i < n; i++)
+            if (n % i == 0) return false;
+        return true;
+    }
+}
+
+*/
+
+//EJERCICIO 3 
+
+/*
+ 
+using System;
+
+class program3
+{
+    static void Main()
+    {
+        string abc = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"; // 27 Letras contando la Ñ
+        int num = 0;
+
+        while (num != -1)
+        {
+            Console.Write("Numero (1 al 27, -1 para salir): ");
+            num = int.Parse(Console.ReadLine());
+
+            if (num >= 1 && num <= 27)
+            {
+                char letra = abc[num - 1]; // resta 1 porque el string arranca en 0 
+                bool esVocal = "AEIOU".Contains(letra);
+
+                Console.WriteLine(esVocal ? $"{letra} (Es vocal)" : $"{letra}");
+            }
+        }
+    }
+}
+
+*/
+
+/*
+
+// EJERCICIO 4
+
+using System;
+
+class Program4
+{
+    static void Main()
+    {
+        int forms = 0, caba = 0, pba = 0, perros = 0, perrosCaba7 = 0;
+        int gatos = 0, sumaEdadGatos = 0, minGato = 999, maxGato = -1;
+        int conejosC7 = 0, sumaEdades = 0;
+
+        while (forms < 1000)
+        {
+            Console.Write("Animal (perro/gato/conejo): ");
+            string animal = Console.ReadLine().ToLower();
+
+            Console.Write("Edad: ");
+            int edad = int.Parse(Console.ReadLine());
+
+            Console.Write("Zona (CABA/PBA): ");
+            string zona = Console.ReadLine().ToUpper();
+
+            int comuna = 0;
+            if (zona == "CABA")
+            {
+                Console.Write("Comuna: ");
+                comuna = int.Parse(Console.ReadLine());
+            }
+
+            // valida que los datos estén bien antes de contar el formulario
+            if (edad < 0 || (zona != "CABA" && zona != "PBA"))
+            {
+                Console.WriteLine("Datos inválidos, reingrese.");
+                continue;
+            }
+
+            forms++;
+            sumaEdades += edad;
+
+            if (zona == "CABA") caba++;
+            else pba++;
+
+            if (animal == "perro")
+            {
+                perros++;
+                if (zona == "CABA" && edad > 7) perrosCaba7++;
+            }
+            else if (animal == "gato")
+            {
+                gatos++;
+                sumaEdadGatos += edad;
+                if (edad < minGato) minGato = edad;
+                if (edad > maxGato) maxGato = edad;
+            }
+            else if (animal == "conejo" && zona == "CABA" && comuna == 7)
+            {
+                conejosC7++;
+            }
+
+            Console.WriteLine($"Formularios completados: {forms}");
+        }
+
+        Console.WriteLine($"CABA: {caba} | PBA: {pba}");
+        Console.WriteLine($"% Perros: {(perros * 100.0) / forms}%");
+        Console.WriteLine($"% Perros CABA > 7 años: {(perrosCaba7 * 100.0) / forms}%");
+
+        if (gatos > 0) Console.WriteLine($"Gatos -> Min: {minGato}, Max: {maxGato}, Prom: {(double)sumaEdadGatos / gatos}");
+
+        Console.WriteLine($"Conejos en Comuna 7: {conejosC7}");
+        Console.WriteLine($"Promedio edad general: {(double)sumaEdades / forms}");
+    }
+}
+
+*/
+
+/*
+
+// EJERCICIO 5,1
+
+using System;
+
+class Program5
+{
+    static void Main()
+    {
+        string[] ids = new string[500];
+        string[] tipos = new string[500];
+        double[] temps = new double[500];
+        string[] destinos = new string[500];
+        double[] costos = new double[500];
+        int totalCargados = 0;
+
+        for (int i = 0; i < 500; i++) // carga los 500 envíos usando el mismo índice en todos los arreglos
+        {
+            Console.Write("ID de paquete (o 'FIN' para salir): ");
+            string id = Console.ReadLine();
+
+            if (id.ToUpper() == "FIN") break; // corta antes de cargar los 500 si querés salir
+
+            ids[i] = id;
+
+            Console.Write("Tipo (Vacuna/Suero/Insumo): ");
+            tipos[i] = Console.ReadLine();
+
+            Console.Write("Temperatura (°C): ");
+            temps[i] = double.Parse(Console.ReadLine());
+
+            Console.Write("Destino (Norte/Sur/Este/Oeste): ");
+            destinos[i] = Console.ReadLine();
+
+            Console.Write("Costo: ");
+            costos[i] = double.Parse(Console.ReadLine());
+
+            totalCargados++;
+        }
+
+        Console.WriteLine($"Se cargaron {totalCargados} envíos.");
+    }
+}
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
