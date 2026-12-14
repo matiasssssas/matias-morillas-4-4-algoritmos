@@ -1,129 +1,258 @@
+// EJERCICIO 1 
 using System;
-using System.Collections.Generic;
 
-namespace PixelStore
+class Program1
 {
-// ESTRUCTURA BASE
-struct Videojuego
-{
-public int Id;
-public string Titulo;
-public double Precio;
-public int Stock;
+    static void Main()
+    {
+        string[] nombresEstudiantes = new string[10];
+        double[] notasEstudiantes = new double[10];
+        int cantidadEstudiantes = 0;
+        string opcionMenu = "";
+
+        while (opcionMenu != "0")
+        {
+            Console.WriteLine("1-Registrar | 2-Mostrar | 3-Promedios | 4-Buscar | 5-Sobre promedio | 6-Mayor/Menor | 0-Salir");
+            opcionMenu = Console.ReadLine();
+
+            if (opcionMenu == "1" && cantidadEstudiantes < 10)
+            {
+                Console.Write("Nombre: ");
+                nombresEstudiantes[cantidadEstudiantes] = Console.ReadLine();
+                Console.Write("Nota: ");
+                notasEstudiantes[cantidadEstudiantes] = double.Parse(Console.ReadLine());
+                cantidadEstudiantes++;
+            }
+            else if (opcionMenu == "2")
+            {
+                if (cantidadEstudiantes == 0) Console.WriteLine("No hay estudiantes.");
+                for (int indice = 0; indice < cantidadEstudiantes; indice++)
+                    Console.WriteLine($"{nombresEstudiantes[indice]}: {notasEstudiantes[indice]}");
+            }
+            else if (opcionMenu == "3")
+            {
+                for (int indice = 0; indice < cantidadEstudiantes; indice++)
+                    Console.WriteLine($"{nombresEstudiantes[indice]} -> Promedio: {notasEstudiantes[indice]}");
+            }
+            else if (opcionMenu == "4")
+            {
+                Console.Write("Nombre a buscar: ");
+                string nombreBuscado = Console.ReadLine().ToLower();
+                bool encontrado = false;
+                for (int indice = 0; indice < cantidadEstudiantes; indice++)
+                {
+                    if (nombresEstudiantes[indice].ToLower() == nombreBuscado)
+                    {
+                        Console.WriteLine($"{nombresEstudiantes[indice]}: {notasEstudiantes[indice]}");
+                        encontrado = true;
+                    }
+                }
+                if (!encontrado) Console.WriteLine("No encontrado.");
+            }
+            else if (opcionMenu == "5" && cantidadEstudiantes > 0)
+            {
+                double sumaNotas = 0;
+                for (int indice = 0; indice < cantidadEstudiantes; indice++) sumaNotas += notasEstudiantes[indice];
+                double promedioCurso = sumaNotas / cantidadEstudiantes;
+
+                for (int indice = 0; indice < cantidadEstudiantes; indice++)
+                    if (notasEstudiantes[indice] > promedioCurso) Console.WriteLine(nombresEstudiantes[indice]);
+            }
+            else if (opcionMenu == "6" && cantidadEstudiantes > 0)
+            {
+                double mejorNota = notasEstudiantes[0], peorNota = notasEstudiantes[0];
+                string mejorNombre = nombresEstudiantes[0], peorNombre = nombresEstudiantes[0];
+
+                for (int indice = 1; indice < cantidadEstudiantes; indice++)
+                {
+                    if (notasEstudiantes[indice] > mejorNota) { mejorNota = notasEstudiantes[indice]; mejorNombre = nombresEstudiantes[indice]; }
+                    if (notasEstudiantes[indice] < peorNota) { peorNota = notasEstudiantes[indice]; peorNombre = nombresEstudiantes[indice]; }
+                }
+                Console.WriteLine($"Mejor: {mejorNombre} ({mejorNota}) | Peor: {peorNombre} ({peorNota})");
+            }
+        }
+    }
 }
-// QUE HACE ESTA PARTE: Es el molde para agrupar los datos de un juego (Id, Titulo, Precio, Stock).
 
-class Program
+
+
+// EJERCICIO 2 
+
+using System;
+
+class Program2
 {
-// VARIABLES GLOBALES
-static Videojuego[] inventario = new Videojuego[3];
-static string[,] gondolas = new string[2, 2];
-static Queue<string> cola = new Queue<string>();
-// QUE HACE ESTA PARTE: Crea el vector de juegos, la matriz de gondolas y la cola de clientes.
+    static void Main()
+    {
+        int[] numerosOrdenados = { 2, 5, 8, 12, 16, 23, 30, 42, 55, 70 };
+        Console.Write("Numero a buscar: ");
+        int numeroBuscado = int.Parse(Console.ReadLine());
 
-// FUNCION PRINCIPAL Y MENU
-static void Main()
-{
-inventario[0] = new Videojuego { Id = 1, Titulo = "FIFA", Precio = 45000, Stock = 5 };
-inventario[1] = new Videojuego { Id = 2, Titulo = "GTA", Precio = 30000, Stock = 2 };
-inventario[2] = new Videojuego { Id = 3, Titulo = "Zelda", Precio = 50000, Stock = 0 };
+        int posicionEncontrada = busquedaB(numerosOrdenados, numeroBuscado);
+        Console.WriteLine(posicionEncontrada != -1 ? $"Posicion: {posicionEncontrada}" : "No se encontro.");
+    }
 
-gondolas[0, 0] = "FIFA";
-gondolas[0, 1] = "Vacio";
-gondolas[1, 0] = "GTA";
-gondolas[1, 1] = "Zelda";
-
-int opcion = 0;
-
-do
-{
-Console.WriteLine("Menu PixelStore");
-Console.WriteLine("1 Ver catalogo");
-Console.WriteLine("2 Ver ubicacion en gondolas");
-Console.WriteLine("3 Registrar cliente");
-Console.WriteLine("4 Atender cliente");
-Console.WriteLine("5 Salir");
-Console.Write("Elegi una opcion: ");
-
-int.TryParse(Console.ReadLine(), out opcion);
-
-if (opcion == 1) MostrarCatalogo();
-if (opcion == 2) ConsultarGondola();
-if (opcion == 3) RegistrarCliente();
-if (opcion == 4) AtenderCliente();
-
-} while (opcion != 5);
+    static int busquedaB(int[] arregloNumeros, int numeroBuscado)
+    {
+        int izquierda = 0, derecha = arregloNumeros.Length - 1;
+        while (izquierda <= derecha)
+        {
+            int medio = (izquierda + derecha) / 2;
+            if (arregloNumeros[medio] == numeroBuscado) return medio;
+            if (arregloNumeros[medio] < numeroBuscado) izquierda = medio + 1;
+            else derecha = medio - 1;
+        }
+        return -1;
+    }
 }
-// QUE HACE ESTA PARTE: Carga los datos iniciales y corre el menu principal en bucle.
 
-// MODULO 1: CATALOGO
-static void MostrarCatalogo()
-{
-for (int i = 0; i < inventario.Length; i++)
-{
-Console.WriteLine($"ID: {inventario[i].Id} | Titulo: {inventario[i].Titulo} | Stock: {inventario[i].Stock}");
-}
-}
-// QUE HACE ESTA PARTE: Muestra la lista completa de videojuegos y su stock.
 
-// MODULO 2: GONDOLAS
-static void ConsultarGondola()
-{
-Console.Write("Ingresa la fila (0 o 1): ");
-int fila = int.Parse(Console.ReadLine());
+// EJERCICIO 3
 
-Console.Write("Ingresa la columna (0 o 1): ");
-int columna = int.Parse(Console.ReadLine());
+using System;
 
-Console.WriteLine($"En esa posicion esta: {gondolas[fila, columna]}");
-}
-// QUE HACE ESTA PARTE: Busca qué juego hay en la matriz segun la fila y columna ingresadas.
+class Program3
+{
+    static void Main()
+    {
+        int[,] matrizNumeros = {
+{ 4, 15, 3, 9 },
+{ 12, 7, 25, 1 },
+{ 6, 18, 11, 20 }
+};
 
-// MODULO 3: COLA DE CLIENTES
-static void RegistrarCliente()
-{
-Console.Write("Nombre del cliente: ");
-string nombre = Console.ReadLine();
-cola.Enqueue(nombre);
-Console.WriteLine($"Cliente agregado. Hay {cola.Count} en fila.");
-}
-// QUE HACE ESTA PARTE: Agrega un cliente al final de la fila usando Enqueue().
+        Console.WriteLine($"Suma total: {SumarMatriz(matrizNumeros)}");
+        Console.WriteLine($"Columna del maximo: {ColumnaMaximo(matrizNumeros)}");
+    }
 
-// MODULO 4: VENTA Y ATENCION
-static void AtenderCliente()
-{
-if (cola.Count > 0)
-{
-string actual = cola.Peek();
-Console.WriteLine($"Siguiente en la fila: {actual}");
+    static int SumarMatriz(int[,] matrizNumeros)
+    {
+        int sumaTotal = 0;
+        for (int fila = 0; fila < matrizNumeros.GetLength(0); fila++)
+            for (int columna = 0; columna < matrizNumeros.GetLength(1); columna++)
+                sumaTotal += matrizNumeros[fila, columna];
+        return sumaTotal;
+    }
 
-Console.Write("Ingresa el ID del juego que compra: ");
-int id = int.Parse(Console.ReadLine());
+    static int ColumnaMaximo(int[,] matrizNumeros)
+    {
+        int valorMaximo = matrizNumeros[0, 0], columnaMaxima = 0;
+        for (int fila = 0; fila < matrizNumeros.GetLength(0); fila++)
+            for (int columna = 0; columna < matrizNumeros.GetLength(1); columna++)
+                if (matrizNumeros[fila, columna] > valorMaximo)
+                {
+                    valorMaximo = matrizNumeros[fila, columna];
+                    columnaMaxima = columna;
+                }
+        return columnaMaxima;
+    }
+}
 
-for (int i = 0; i < inventario.Length; i++)
+
+// EJERCICIO 4
+
+using System;
+
+class Program4
 {
-if (inventario[i].Id == id)
+    static void Main()
+    {
+        double[,] habitacionesHotel = new double[5, 10];
+        string opcionMenu = "";
+
+        while (opcionMenu != "0")
+        {
+            Console.WriteLine("\n1-Registrar | 2-Ingresos piso | 3-% Ocupacion | 4-Vacias piso | 5-Piso vacio | 6-Mas cara | 0-Salir");
+            opcionMenu = Console.ReadLine();
+
+            if (opcionMenu == "1")
+            {
+                Console.Write("Piso (0-4): "); int piso = int.Parse(Console.ReadLine());
+                Console.Write("Habitacion (0-9): "); int habitacion = int.Parse(Console.ReadLine());
+                if (habitacionesHotel[piso, habitacion] == 0)
+                {
+                    Console.Write("Precio: ");
+                    habitacionesHotel[piso, habitacion] = double.Parse(Console.ReadLine());
+                }
+                else Console.WriteLine("Ocupada.");
+            }
+            else if (opcionMenu == "2")
+            {
+                double mayorIngreso = -1; int mejorPiso = 0;
+                for (int piso = 0; piso < 5; piso++)
+                {
+                    double totalPiso = 0;
+                    for (int habitacion = 0; habitacion < 10; habitacion++) totalPiso += habitacionesHotel[piso, habitacion];
+                    Console.WriteLine($"Piso {piso}: ${totalPiso}");
+                    if (totalPiso > mayorIngreso) { mayorIngreso = totalPiso; mejorPiso = piso; }
+                }
+                Console.WriteLine($"Mayor ingreso: Piso {mejorPiso}");
+            }
+            else if (opcionMenu == "3")
+            {
+                int ocupadas = 0;
+                for (int piso = 0; piso < 5; piso++)
+                    for (int habitacion = 0; habitacion < 10; habitacion++)
+                        if (habitacionesHotel[piso, habitacion] > 0) ocupadas++;
+                Console.WriteLine($"Ocupacion: {(ocupadas * 100.0) / 50}%");
+            }
+            else if (opcionMenu == "4")
+            {
+                Console.Write("Piso (0-4): "); int piso = int.Parse(Console.ReadLine());
+                for (int habitacion = 0; habitacion < 10; habitacion++)
+                    if (habitacionesHotel[piso, habitacion] == 0) Console.Write($"{habitacion} ");
+                Console.WriteLine();
+            }
+            else if (opcionMenu == "5")
+            {
+                for (int piso = 0; piso < 5; piso++)
+                {
+                    bool pisoVacio = true;
+                    for (int habitacion = 0; habitacion < 10; habitacion++)
+                        if (habitacionesHotel[piso, habitacion] > 0) pisoVacio = false;
+                    if (pisoVacio) Console.WriteLine($"Piso {piso} vacio.");
+                }
+            }
+            else if (opcionMenu == "6")
+            {
+                double precioMaximo = 0; int pisoCaro = -1, habCara = -1;
+                for (int piso = 0; piso < 5; piso++)
+                    for (int habitacion = 0; habitacion < 10; habitacion++)
+                        if (habitacionesHotel[piso, habitacion] > precioMaximo)
+                        {
+                            precioMaximo = habitacionesHotel[piso, habitacion];
+                            pisoCaro = piso; habCara = habitacion;
+                        }
+                Console.WriteLine(precioMaximo > 0 ? $"Mas cara: Piso {pisoCaro}, Hab {habCara} (${precioMaximo})" : "Sin ocupadas.");
+            }
+        }
+    }
+}
+
+
+// EJERCICIO 5
+
+using System;
+
+class Program5
 {
-if (inventario[i].Stock > 0)
-{
-inventario[i].Stock--;
-cola.Dequeue();
-Console.WriteLine("Venta exitosa");
-}
-else
-{
-Console.WriteLine("No hay stock");
-}
-return;
-}
-}
-Console.WriteLine("ID incorrecto");
-}
-else
-{
-Console.WriteLine("La fila esta vacia");
-}
-}
-// QUE HACE ESTA PARTE: Procesa la venta, resta stock y saca al cliente de la cola con Dequeue().
-}
+    static void Main()
+    {
+        int[,] cargaServidores = new int[10, 10];
+
+        for (int fila = 0; fila < 10; fila++)
+        {
+            for (int columna = 0; columna < 10; columna++)
+            {
+                int cargaCpu;
+                do
+                {
+                    Console.Write($"CPU [{fila},{columna}] (0-100): ");
+                    cargaCpu = int.Parse(Console.ReadLine());
+                } while (cargaCpu < 0 || cargaCpu > 100);
+
+                cargaServidores[fila, columna] = cargaCpu;
+            }
+        }
+    }
 }
