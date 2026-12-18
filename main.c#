@@ -1,0 +1,261 @@
+Actividad: Algoritmos de ordenamiento
+Ejercicio 1: Algoritmos de ordenamiento
+Los algoritmos de ordenamiento sirven para acomodar los elementos de un arreglo de menor a mayor.
+
+1. Burbuja (Bubble Sort)
+
+Compara dos elementos que están juntos y, si están desordenados, los intercambia. Repite el proceso hasta ordenar todo el arreglo.
+
+int[] numeros = { 1, 7, 3, 2, 0, 8 };
+
+for (int i = 0; i < numeros.Length - 1; i++)
+{
+    for (int j = 0; j < numeros.Length - 1 - i; j++)
+    {
+        if (numeros[j] > numeros[j + 1])
+        {
+            int aux = numeros[j];
+            numeros[j] = numeros[j + 1];
+            numeros[j + 1] = aux;
+        }
+    }
+}
+
+Console.WriteLine(string.Join(", ", numeros));
+Resultado: 0, 1, 2, 3, 7, 8.
+
+Complejidad temporal: O(n²).
+
+___________________________________________________________________________________________________________________________________
+  
+2. Inserción (Insertion Sort)
+
+Va tomando cada elemento y lo coloca en el lugar correcto dentro de la parte que ya está ordenada.
+
+int[] numeros = { 1, 7, 3, 2, 0, 8 };
+
+for (int i = 1; i < numeros.Length; i++)
+{
+    int actual = numeros[i];
+    int j = i - 1;
+
+    while (j >= 0 && numeros[j] > actual)
+    {
+        numeros[j + 1] = numeros[j];
+        j--;
+    }
+
+    numeros[j + 1] = actual;
+}
+
+Console.WriteLine(string.Join(", ", numeros));
+Resultado: 0, 1, 2, 3, 7, 8.
+
+Complejidad temporal: O(n²).
+
+___________________________________________________________________________________________________________________________________  
+
+3. Selección (Selection Sort)
+
+Busca el número más chico del arreglo y lo coloca en la posición que corresponde. Después repite lo mismo con los demás elementos.
+
+int[] numeros = { 1, 7, 3, 2, 0, 8 };
+
+for (int i = 0; i < numeros.Length - 1; i++)
+{
+    int menor = i;
+
+    for (int j = i + 1; j < numeros.Length; j++)
+    {
+        if (numeros[j] < numeros[menor])
+        {
+            menor = j;
+        }
+    }
+
+    int aux = numeros[i];
+    numeros[i] = numeros[menor];
+    numeros[menor] = aux;
+}
+
+Console.WriteLine(string.Join(", ", numeros));
+Resultado: 0, 1, 2, 3, 7, 8.
+
+Complejidad temporal: O(n²).
+
+  
+___________________________________________________________________________________________________________________________________
+  
+  
+Ejercicio de práctica: Mediana de un arreglo
+La mediana es el número que queda en el medio cuando los elementos están ordenados. Como el ejercicio pide no ordenar todo el arreglo, podemos buscar el elemento central usando QuickSelect.
+
+static int Mediana(int[] numeros)
+{
+    int medio = numeros.Length / 2;
+
+    int izquierda = 0;
+    int derecha = numeros.Length - 1;
+
+    while (izquierda < derecha)
+    {
+        int pivote = numeros[derecha];
+        int i = izquierda;
+
+        for (int j = izquierda; j < derecha; j++)
+        {
+            if (numeros[j] < pivote)
+            {
+                int aux = numeros[i];
+                numeros[i] = numeros[j];
+                numeros[j] = aux;
+                i++;
+            }
+        }
+
+        int temp = numeros[i];
+        numeros[i] = numeros[derecha];
+        numeros[derecha] = temp;
+
+        if (i == medio)
+            return numeros[i];
+
+        if (i < medio)
+            izquierda = i + 1;
+        else
+            derecha = i - 1;
+    }
+
+    return numeros[medio];
+}
+Explicación: El programa busca directamente el elemento que está en el medio, sin tener que ordenar todos los números.
+
+
+___________________________________________________________________________________________________________________________________
+  
+
+Ejercicio 2: Cola circular
+Una cola circular es una estructura donde los elementos se guardan en un arreglo y las posiciones se vuelven a utilizar cuando se llega al final.
+
+Diagrama:
+
+       ┌─────┐
+       │  10 │
+       └─────┘
+          ↓
+    ┌─────┐
+    │  20 │
+    └─────┘
+          ↓
+    ┌─────┐
+    │  30 │
+    └─────┘
+          ↓
+    ┌─────┐
+    │  40 │
+    └─────┘
+          ↻
+  
+en C#:
+
+class ColaCircular
+{
+    int[] datos = new int[5];
+    int inicio = 0;
+    int cantidad = 0;
+
+    public void Agregar(int numero)
+    {
+        if (cantidad == datos.Length)
+        {
+            Console.WriteLine("La cola esta llena");
+            return;
+        }
+
+        int posicion = (inicio + cantidad) % datos.Length;
+
+        datos[posicion] = numero;
+        cantidad++;
+    }
+
+    public void Eliminar()
+    {
+        if (cantidad == 0)
+        {
+            Console.WriteLine("La cola esta vacia");
+            return;
+        }
+
+        inicio = (inicio + 1) % datos.Length;
+        cantidad--;
+    }
+
+    public void Mostrar()
+    {
+        for (int i = 0; i < cantidad; i++)
+        {
+            int posicion = (inicio + i) % datos.Length;
+            Console.Write(datos[posicion] + " ");
+        }
+
+        Console.WriteLine();
+    }
+
+    public void Invertir()
+    {
+        int[] aux = new int[cantidad];
+
+        for (int i = 0; i < cantidad; i++)
+        {
+            aux[i] = datos[(inicio + cantidad - 1 - i + datos.Length) % datos.Length];
+        }
+
+        inicio = 0;
+
+        for (int i = 0; i < cantidad; i++)
+        {
+            datos[i] = aux[i];
+        }
+    }
+}
+Explicación: Permite agregar, eliminar y mostrar elementos. También tiene un método para invertir el orden de la cola.
+
+  
+___________________________________________________________________________________________________________________________________
+
+
+Ejercicio 3: Lectura y escritura de archivos
+StreamReader y StreamWriter permiten leer y escribir información en archivos de texto.
+
+Un ejemplo puede ser guardar y cargar una partida de un juego.
+
+en C#:
+
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        // Guardar una partida
+        StreamWriter escritor = new StreamWriter("partida.txt");
+
+        escritor.WriteLine("Jugador: Matias");
+        escritor.WriteLine("Puntaje: 100");
+        escritor.WriteLine("Nivel: 2");
+
+        escritor.Close();
+
+        // Cargar una partida
+        StreamReader lector = new StreamReader("partida.txt");
+
+        string contenido = lector.ReadToEnd();
+
+        lector.Close();
+
+        Console.WriteLine("Partida guardada:");
+        Console.WriteLine(contenido);
+    }
+}
+Explicación: Primero se crea un archivo llamado partida.txt y se guardan los datos del jugador. Después se abre el archivo, se lee su contenido y se muestra por pantalla.
